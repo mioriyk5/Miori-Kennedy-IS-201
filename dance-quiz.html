@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Which Dance Style Fits You?</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- INTERNAL CSS (self-contained) -->
+  <style>
+    body {
+      background-color: rgba(76, 171, 253, 0.49);
+      font-family: Arial, sans-serif;
+    }
+
+    .quiz-app {
+      max-width: 700px;
+      margin: 4rem auto;
+      background: #f6f4f2;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .question label {
+      display: block;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+
+    #result {
+      font-size: 1.25rem;
+      font-weight: 500;
+    color: #285ba2
+    }
+      
+.text {
+    font-family: calibri;
+      }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="quiz-app p-4 text">
+
+    <h1 class="text-center mb-4">Which Dance Style Fits You Best?</h1>
+
+    <!-- QUESTION 1 -->
+    <div class="question mb-4">
+      <p><strong>1. What kind of music do you listen to the most?</strong></p>
+      <label><input type="radio" name="q1" value="ballet"> Classical / instrumental</label>
+      <label><input type="radio" name="q1" value="hiphop"> Hip Hop / rap</label>
+      <label><input type="radio" name="q1" value="jazz"> Pop / Broadway</label>
+      <label><input type="radio" name="q1" value="contemporary"> Indie / alternative</label>
+    </div>
+
+    <!-- QUESTION 2 -->
+    <div class="question mb-4">
+      <p><strong>2. What would you most like to watch or attend?</strong></p>
+      <label><input type="radio" name="q2" value="ballet"> A classic, old film</label>
+      <label><input type="radio" name="q2" value="hiphop"> A dance battle with a live DJ </label>
+      <label><input type="radio" name="q2" value="jazz"> A live musical production </label>
+      <label><input type="radio" name="q2" value="contemporary"> A documentary about abstract art </label>
+    </div>
+
+    <!-- QUESTION 3 -->
+    <div class="question mb-4">
+      <p><strong>3. Which do you vibe with the most?</strong></p>
+      <label><input type="radio" name="q3" value="ballet"> Marble mansions and limousines </label>
+      <label><input type="radio" name="q3" value="hiphop"> Loud music and community gatherings </label>
+      <label><input type="radio" name="q3" value="jazz"> Spotlights, fireworks, and confetti cannons  </label>
+      <label><input type="radio" name="q3" value="contemporary"> Expressive poetry and open mic nights  </label>
+    </div>
+
+    <!-- QUESTION 4 -->
+    <div class="question mb-4">
+      <p><strong>4. Which of these are most appealing to you?</strong></p>
+      <label><input type="radio" name="q4" value="ballet"> Grace and elegance</label>
+      <label><input type="radio" name="q4" value="hiphop"> Individual style and athleticism</label>
+      <label><input type="radio" name="q4" value="jazz"> Entertainment and pizazz</label>
+      <label><input type="radio" name="q4" value="contemporary"> Storytelling and flow</label>
+    </div>
+
+    <div class="text-center">
+      <button class="btn btn-dark button" onclick="calculateResult()">See My Result</button>
+    </div>
+
+    <div id="result" class="text-center mt-4"></div>
+
+  </div>
+
+  <!-- INTERNAL JAVASCRIPT (self-contained) -->
+  <script>
+    function calculateResult() {
+      const styles = {
+        ballet: 0,
+        hiphop: 0,
+        jazz: 0,
+        contemporary: 0
+      };
+
+      for (let i = 1; i <= 4; i++) {
+        const answer = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!answer) {
+          document.getElementById("result").innerHTML =
+            "Please answer all questions before seeing your result.";
+          return;
+        }
+        styles[answer.value]++;
+      }
+
+      let topStyle = "";
+      let highestScore = 0;
+
+      for (const style in styles) {
+        if (styles[style] > highestScore) {
+          highestScore = styles[style];
+          topStyle = style;
+        }
+      }
+
+      const descriptions = {
+        ballet: "You value discipline, technique, and refined movement.",
+        hiphop: "You thrive on rhythm, individuality, and freestyle energy.",
+        jazz: "You love performance, style, and connecting with an audience.",
+        contemporary: "You express emotion through fluid, storytelling movement."
+      };
+
+      document.getElementById("result").innerHTML =
+        `<p><strong>Your style:</strong> ${topStyle.toUpperCase()}</p>
+         <p>${descriptions[topStyle]}</p>`;
+    }
+  </script>
+    <div class="text-center mt-4">
+    <a href="my-passions.html" class="btn btn-link text">
+    ← Back to My Passions Page
+    </a>
+</div>
+
+</body>
+</html>
